@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+TestResults/
+*.db
+*.db-shm
+*.db-wal
+edi-exchange/
+appsettings.*.local.json
+.env

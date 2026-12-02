@@ -1,0 +1,17 @@
+# Runs the API against SQL Server. Set SA_PASSWORD and AUTH_SIGNING_KEY in a local .env file (git-ignored).
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:?set SA_PASSWORD in .env}
+    ports: ["1433:1433"]
+  api:
+    build: .
+    depends_on: [sql]
+    ports: ["8080:8080"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Database__Provider: SqlServer
+      ConnectionStrings__Default: "Server=sql;Database=HealthBridge;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True"
+      Auth__SigningKey: ${AUTH_SIGNING_KEY:?set AUTH_SIGNING_KEY in .env (32+ chars)}
